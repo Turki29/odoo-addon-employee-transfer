@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_zaiti_employee_transfer_user,zaiti.employee.transfer.user,model_zaiti_employee_transfer,base.group_user,1,1,1,1
+access_zaiti_employee_transfer_send_report_wizard,zaiti.employee.transfer.send.report.wizard,model_zaiti_employee_transfer_send_report_wizard,base.group_user,1,1,1,1
+access_transfer_report_recipient_admin,transfer.report.recipient.admin,model_zaiti_employee_transfer_report_recipient,base.group_system,1,1,1,1
+access_api_token_admin,api.token.admin,model_zaiti_api_token,base.group_system,1,1,1,1

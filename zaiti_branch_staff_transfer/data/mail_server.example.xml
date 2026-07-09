@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <record id="mail_server_default" model="ir.mail_server">
+        <field name="name">Default SMTP</field>
+
+        <field name="smtp_host">smtp.example.com</field>
+        <field name="smtp_port">587</field>
+
+        <field name="smtp_user">example@example.com</field>
+        <field name="smtp_pass">app_password_example</field>
+
+        <field name="smtp_encryption">starttls</field>
+
+        <field name="sequence">10</field>
+        <field name="active">True</field>
+    </record>
+
+</odoo>

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Wizard Form -->
+    <record id="view_send_report_wizard_form" model="ir.ui.view">
+        <field name="name">zaiti.employee.transfer.send.report.wizard.form</field>
+        <field name="model">zaiti.employee.transfer.send.report.wizard</field>
+        <field name="arch" type="xml">
+
+            <form string="Send Employee Transfer Report">
+
+                <sheet>
+
+                    <group>
+
+                        <field name="transfer_id"/>
+                        <field name="subject"/>
+
+                        <field name="body"/>
+
+                    </group>
+
+                </sheet>
+
+                <footer>
+
+                    <button
+                        name="action_send"
+                        type="object"
+                        string="Send"
+                        class="btn-primary"/>
+
+                    <button
+                        string="Cancel"
+                        class="btn-secondary"
+                        special="cancel"/>
+
+                </footer>
+
+            </form>
+
+        </field>
+    </record>
+
+</odoo>
