@@ -10,7 +10,6 @@
     "depends": ["base", "hr", "mail"],
     "data": [
         "security/ir.model.access.csv",
-        "data/mail_server.xml",
         "views/employee_transfer_views.xml",
         "data/employee_transfer_cron.xml",
         "report/employee_transfer_report.xml",

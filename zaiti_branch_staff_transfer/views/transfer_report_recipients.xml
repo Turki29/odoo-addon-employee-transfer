@@ -5,19 +5,19 @@
     <record id="action_transfer_report_recipients" model="ir.actions.act_window">
         <field name="name">Report Recipients</field>
         <field name="res_model">zaiti.employee.transfer.report.recipient</field>
-        <field name="view_mode">tree,form</field>
+        <field name="view_mode">list,form</field>
     </record>
 
     <!-- LIST VIEW -->
     <record id="view_transfer_report_recipient_list" model="ir.ui.view">
-        <field name="name">transfer.report.recipient.tree</field>
+        <field name="name">transfer.report.recipient.list</field>
         <field name="model">zaiti.employee.transfer.report.recipient</field>
         <field name="arch" type="xml">
-            <tree>
+            <list>
                 <field name="employee_id"/>
                 <field name="email"/>
                 <field name="active"/>
-            </tree>
+            </list>
         </field>
     </record>
 
