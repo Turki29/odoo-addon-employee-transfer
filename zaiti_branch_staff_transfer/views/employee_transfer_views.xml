@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- List View -->
+    <record id="view_zaiti_employee_transfer_list" model="ir.ui.view">
+        <field name="name">zaiti.employee.transfer.list</field>
+        <field name="model">zaiti.employee.transfer</field>
+        <field name="arch" type="xml">
+
+            <list string="Employee Transfers" decoration-info="state == 'submitted'" decoration-success="state == 'approved' or state == 'done'" decoration-danger="state == 'rejected' or state == 'cancelled'" decoration-warning="transfer_type == 'temporary'">
+                <field name="name" />
+                <field name="employee_id" />
+                <field name="employee_phone" />
+                <field name="current_department_id" />
+                <field name="target_department_id" />
+                <field name="transfer_type" />
+                <field name="start_date" />
+                <field name="end_date" />
+                <field name="duration_days" />
+                <field name="state" />
+            </list>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="view_zaiti_employee_transfer_form" model="ir.ui.view">
+        <field name="name">zaiti.employee.transfer.form</field>
+        <field name="model">zaiti.employee.transfer</field>
+        <field name="arch" type="xml">
+            <form string="Employee Transfer">
+
+                <header>
+                    <button name="action_submit" type="object" string="Submit" class="btn-primary" invisible="state != 'draft'" />
+
+                    <button name="action_print_report" type="object" string="Print" class="btn-secondary"/>
+                    
+                    <button name="action_open_send_report_wizard" type="object" string="Send Report" class="btn-secondary"/>
+
+                    <button name="action_approve" type="object" string="Approve" class="btn-primary" invisible="state != 'submitted'" />
+
+                    <button name="action_reject" type="object" string="Reject" invisible="state != 'submitted'" />
+
+                    <button name="action_mark_done" type="object" string="Mark Done" class="btn-primary" invisible="state != 'approved'" />
+
+                    <button name="action_cancel" type="object" string="Cancel" invisible="state in ['done', 'cancelled', 'rejected']" />
+
+                    <field name="state" widget="statusbar" statusbar_visible="draft,submitted,approved,done" />
+                </header>
+
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1" />
+                        </h1>
+                    </div>
+
+                    <group>
+                        <group string="Employee">
+                            <field name="employee_id" />
+                            <field name="employee_phone" />
+                            <field name="requested_by_name" />
+                            <field name="request_date" />
+                        </group>
+
+                        <group string="Branches">
+                            <field name="current_department_id" />
+                            <field name="target_department_id" />
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Transfer Details">
+                            <group>
+                                <group string="Dates">
+                                    <field name="transfer_type" />
+                                    <field name="start_date" />
+                                    <field name="end_date" invisible="transfer_type != 'temporary'" required="transfer_type == 'temporary'" />
+                                    <field name="duration_days" readonly="1" invisible="transfer_type != 'temporary'" />
+                                </group>
+
+                                <group string="Reason">
+                                    <field name="reason" />
+                                </group>
+                            </group>
+                        </page>
+
+                        <page string="Approval Notes">
+                            <group>
+                                <field name="manager_notes" />
+                                <field name="rejection_reason" invisible="state != 'rejected' and state != 'submitted'" required="state == 'rejected'" />
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- Search View -->
+    <record id="view_zaiti_employee_transfer_search" model="ir.ui.view">
+        <field name="name">zaiti.employee.transfer.search</field>
+        <field name="model">zaiti.employee.transfer</field>
+        <field name="arch" type="xml">
+            <search string="Employee Transfers">
+                <field name="name" />
+                <field name="employee_id" />
+                <field name="employee_phone" />
+                <field name="current_department_id" />
+                <field name="target_department_id" />
+                <field name="state" />
+                <field name="transfer_type" />
+
+                <filter name="draft" string="Draft" domain="[('state', '=', 'draft')]" />
+
+                <filter name="submitted" string="Submitted" domain="[('state', '=', 'submitted')]" />
+
+                <filter name="approved" string="Approved" domain="[('state', '=', 'approved')]" />
+
+                <filter name="rejected" string="Rejected" domain="[('state', '=', 'rejected')]" />
+
+                <filter name="temporary" string="Temporary" domain="[('transfer_type', '=', 'temporary')]" />
+
+                <filter name="permanent" string="Permanent" domain="[('transfer_type', '=', 'permanent')]" />
+
+                <filter name="group_by_employee" string="Employee" context="{'group_by': 'employee_id'}" />
+
+                <filter name="group_by_current_department" string="Current Department" context="{'group_by': 'current_department_id'}" />
+
+                <filter name="group_by_target_department" string="Target Department" context="{'group_by': 'target_department_id'}" />
+
+                <filter name="group_by_state" string="Status" context="{'group_by': 'state'}" />
+
+                <filter name="group_by_transfer_type" string="Transfer Type" context="{'group_by': 'transfer_type'}" />
+
+                <separator />
+
+                <filter name="group_by_state" string="Status" context="{'group_by': 'state'}" />
+
+                <filter name="group_by_transfer_type" string="Transfer Type" context="{'group_by': 'transfer_type'}" />
+            </search>
+        </field>
+    </record>
+
+    <!-- Calendar View -->
+    <record id="view_zaiti_employee_transfer_calendar" model="ir.ui.view">
+        <field name="name">zaiti.employee.transfer.calendar</field>
+        <field name="model">zaiti.employee.transfer</field>
+        <field name="arch" type="xml">
+            <calendar string="Employee Transfers" date_start="start_date" date_stop="end_date" color="state">
+                <field name="employee_id" />
+                <field name="current_department_id" />
+                <field name="target_department_id" />
+                <field name="state" />
+            </calendar>
+        </field>
+    </record>
+
+    <!-- Pivot View -->
+    <record id="view_zaiti_employee_transfer_pivot" model="ir.ui.view">
+        <field name="name">zaiti.employee.transfer.pivot</field>
+        <field name="model">zaiti.employee.transfer</field>
+        <field name="arch" type="xml">
+            <pivot string="Employee Transfer Analysis">
+                <field name="target_department_id" type="row" />
+                <field name="state" type="col" />
+                <field name="duration_days" type="measure" />
+            </pivot>
+        </field>
+    </record>
+
+    <!-- Graph View -->
+    <record id="view_zaiti_employee_transfer_graph" model="ir.ui.view">
+        <field name="name">zaiti.employee.transfer.graph</field>
+        <field name="model">zaiti.employee.transfer</field>
+        <field name="arch" type="xml">
+            <graph string="Employee Transfers by Status" type="bar">
+                <field name="state" />
+                <field name="duration_days" type="measure" />
+            </graph>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_zaiti_employee_transfer" model="ir.actions.act_window">
+        <field name="name">Employee Transfers</field>
+        <field name="res_model">zaiti.employee.transfer</field>
+        <field name="view_mode">list,form,calendar,pivot,graph</field>
+        <field name="search_view_id" ref="view_zaiti_employee_transfer_search" />
+    </record>
+
+    <!-- Menus -->
+    <menuitem id="menu_zaiti_employee_transfer" 
+    name="Employee Transfers"
+    parent="hr.menu_hr_root" 
+
+    sequence="1" />
+    <menuitem id="menu_zaiti_employee_transfers" 
+    name="Transfers"
+    parent="menu_zaiti_employee_transfer"
+    action="action_zaiti_employee_transfer" 
+    sequence="1" />
+    <menuitem
+    id="menu_zaiti_employee_transfer_configuration"
+    name="Configuration"
+    parent="menu_zaiti_employee_transfer"
+    sequence="100"/>
+
+</odoo>

@@ -1,0 +1,27 @@
+<odoo>
+
+    <record id="ir_cron_return_temporary_transfers"
+            model="ir.cron">
+
+        <field name="name">
+            Return Temporary Employee Transfers
+        </field>
+
+        <field name="model_id"
+               ref="model_zaiti_employee_transfer"/>
+
+        <field name="state">code</field>
+
+        <field name="code">
+            model._cron_return_temporary_transfers()
+        </field>
+
+        <field name="interval_number">1</field>
+
+        <field name="interval_type">days</field>
+
+        <field name="active">True</field>
+
+    </record>
+
+</odoo>
