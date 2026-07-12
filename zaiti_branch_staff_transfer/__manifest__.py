@@ -1,6 +1,6 @@
 {
     "name": "Zaiti Branch Staff Transfer",
-    "version": "1.0",
+"version": "16.0.1.0.0",
     "summary": "Manage employee transfers between branches",
     "description": """
         Employee transfer requests between branches with approval workflow.
