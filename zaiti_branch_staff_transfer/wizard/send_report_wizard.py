@@ -40,7 +40,10 @@ class EmployeeTransferSendReportWizard(models.TransientModel):
             "zaiti_branch_staff_transfer.action_employee_transfer_report"
         )
 
-        pdf_content, _ = report._render_qweb_pdf([self.transfer_id.id])
+        pdf_content, _ = self.env["ir.actions.report"]._render_qweb_pdf(
+            report.report_name,
+            [self.transfer_id.id],
+        )
 
         attachment = self.env["ir.attachment"].create({
             "name": f"{self.transfer_id.name}.pdf",
